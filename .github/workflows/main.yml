@@ -1,0 +1,42 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -o inspection_report_scanner_prototype.zip -d project
+
+      - name: Find Gradle project
+        run: |
+          echo "Searching for Gradle project..."
+          find project -name "gradlew" -type f
+
+      - name: Build APK
+        run: |
+          GRADLEW=$(find project -name "gradlew" -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "ERROR: Android Gradle project not found inside ZIP"
+            exit 1
+          fi
+
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: inspection-scanner-apk
+          path: "**/build/outputs/apk/debug/*.apk"
