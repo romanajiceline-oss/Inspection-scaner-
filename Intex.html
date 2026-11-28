@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Report Scanner</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    header {
+      background: #1976d2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+
+    button:active {
+      background: #125aa0;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef5ff;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>Inspection Report Scanner</h2>
+    <p>Inspection Report Management</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+
+      <h3>Select Inspection Report</h3>
+
+      <input type="file" id="fileInput" accept="image/*">
+
+      <button onclick="scanReport()">
+        Scan Report
+      </button>
+
+      <div id="result">
+        <h3>Result</h3>
+        <p id="resultText">
+          Report selected successfully.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function scanReport() {
+      const fileInput = document.getElementById("fileInput");
+      const result = document.getElementById("result");
+      const resultText = document.getElementById("resultText");
+
+      if (!fileInput.files.length) {
+        alert("Please select an inspection report image.");
+        return;
+      }
+
+      const file = fileInput.files[0];
+
+      result.style.display = "block";
+      resultText.innerHTML =
+        "Selected file: <b>" + file.name + "</b><br><br>" +
+        "Report is ready for scanning.";
+    }
+  </script>
+
+</body>
+</html>
